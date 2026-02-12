@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Security Flyer App - mooveteq</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0c1445 0%, #1a237e 50%, #0d47a1 100%);
+            color: #e8f4fd;
+            min-height: 100vh;
+            overflow-x: auto;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            background: rgba(0,0,0,0.4);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(0,212,255,0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(0,212,255,0.3); }
+            to { box-shadow: 0 0 40px rgba(0,212,255,0.6); }
+        }
+        .shield { font-size: 5em; margin-bottom: 15px; filter: drop-shadow(0 0 10px #00d4ff); }
+        h1 { font-size: 3em; margin: 0 0 10px; background: linear-gradient(45deg, #00d4ff, #a5f3ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .tagline { font-size: 1.4em; opacity: 0.9; }
+        .section {
+            background: rgba(255,255,255,0.08);
+            padding: 25px;
+            margin: 15px 0;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border-left: 5px solid #00d4ff;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,212,255,0.2);
+        }
+        h2 { color: #00d4ff; margin-top: 0; font-size: 1.8em; }
+        ul { padding-left: 0; list-style: none; }
+        li {
+            padding: 12px;
+            margin: 10px 0;
+            background: rgba(0,212,255,0.1);
+            border-radius: 8px;
+            border-left: 4px solid #00d4ff;
+            position: relative;
+        }
+        li::before {
+            content: '⚡';
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        th { background: linear-gradient(90deg, #00d4ff, #0099cc); color: white; }
+        tr:hover td { background: rgba(0,212,255,0.1); }
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 15px;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .interactive-btn {
+            background: linear-gradient(45deg, #00d4ff, #0099cc);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+        .interactive-btn:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(0,212,255,0.4); }
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2em; }
+            table { font-size: 0.9em; }
+            th, td { padding: 10px 8px; }
+        }
+        @media print {
+            body { background: white; color: black; }
+            .section { background: white; }
+            .header { background: #f0f0f0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="shield">🛡️</div>
+            <h1>Cyber Security<br>bei mooveteq</h1>
+            <p class="tagline">Schütze unsere E-Scooter-Flotte & Kundendaten!</p>
+            <button class="interactive-btn" onclick="toggleDarkMode()">🌙 Dark/Light Mode</button>
+        </div>
+
+        <div class="section">
+            <h2>🔥 Aktuelle Bedrohungen 2026</h2>
+            <ul>
+                <li>Ransomware zielt auf IoT-Geräte wie Scooter-Tracker ab und lähmt Flotten.<sup>[web:6]</sup></li>
+                <li>Phishing-Mails täuschen als "Kunden-Support" und stehlen App-Logins.<sup>[web:12]</sup></li>
+                <li>API-Schwachstellen in Verleih-Apps ermöglichen Standort-Zugriff.<sup>[web:15]</sup></li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>🛠️ Praktische Tipps</h2>
+            <ul>
+                <li>Aktiviere MFA für alle mooveteq-Accounts (App, CRM, E-Mail).<sup>[web:7]</sup></li>
+                <li>Überprüfe Links in Chats/Mails: „Dringend: Scooter-Update“?<sup>[web:10]</sup></li>
+                <li>Updates für Apps & Geräte sofort installieren.<sup>[web:13]</sup></li>
+            </ul>
+            <button class="interactive-btn" onclick="showQuiz()">📝 Schnell-Quiz</button>
+        </div>
+
+        <div class="section">
+            <h2>📋 Tägliche Routinen</h2>
+            <table>
+                <tr><th>Szene</th><th>Risiko</th><th>Maßnahme</th></tr>
+                <tr><td>Homeoffice-Login</td><td>Öffentliches WLAN</td><td>VPN aktivieren<sup>[web:7]</sup></td></tr>
+                <tr><td>Kundenanfrage Chat</td><td>Phishing</td><td>Absender verifizieren<sup>[web:10]</sup></td></tr>
+                <tr><td>Scooter-Daten prüfen</td><td>Unbefugter Zugriff</td><td>MFA + starkes PW<sup>[web:13]</sup></td></tr>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p>🚨 Melde Verdächtiges ans IT-Team! Gemeinsam halten wir mooveteq sicher.<sup>[web:9]</sup></p>
+            <p>Regelmäßige Schulungen folgen | mooveteq E-Scooter Verleih 2026</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleDarkMode() {
+            document.body.classList.toggle('light-mode');
+            document.body.style.background = document.body.classList.contains('light-mode') 
+                ? 'linear-gradient(135deg, #f0f8ff 0%, #e3f2fd 50%, #bbdefb 100%)' 
+                : 'linear-gradient(135deg, #0c1445 0%, #1a237e 50%, #0d47a1 100%)';
+        }
+
+        function showQuiz() {
+            alert('Schnell-Quiz:\n1. Was machst du bei verdächtiger Mail? (A: Öffnen B: Melden)\n\nRichtig: B! Gut gemacht! 🎉\n\nMehr Tests in Schulungen.');
+        }
+    </script>
+</body>
+</html>
